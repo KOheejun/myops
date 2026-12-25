@@ -50,3 +50,8 @@ Docker 빌드, PC 실행, 실제 모델·GPU·Notion은 미검증.
 - [로컬 모델 2/3] qwen2.5:7b / 36초 / 형식 검사 {'five_questions': False, 'korean': True, 'mentions_skill': True}
 - [로컬 모델 3/3] qwen2.5:7b / 24초 / 형식 검사 {'five_questions': False, 'korean': True, 'mentions_skill': True}
 - [Notion] 승인 전 waiting_approval → 승인 후 succeeded / 같은 요청 재제출: 새 실행 안 생김
+
+## 사용자 PC 추가 실측 (2026-12-25 15:29)
+- [로컬 모델 1/3] qwen2.5:7b / 27초 / 시도 1회 / 형식 검사 {'five_questions': True, 'korean': True, 'no_chinese_or_japanese': True, 'mentions_skill': True}
+- [로컬 모델 2/3] qwen2.5:7b / 27초 / 시도 1회 / 형식 검사 {'five_questions': True, 'korean': True, 'no_chinese_or_japanese': True, 'mentions_skill': True}
+- [로컬 모델 3/3] qwen2.5:7b / 25초 / 시도 1회 / 형식 검사 {'five_questions': True, 'korean': True, 'no_chinese_or_japanese': True, 'mentions_skill': True}

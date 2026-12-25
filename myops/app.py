@@ -89,6 +89,7 @@ def tick(engine, load, data, state, every, live, now):
         enqueue(engine, load, "schedule", live)
         state["next_at"] = now + every * 60
     inbox(engine, load, data, live)
+    journal.follow(engine)
     for workflow in ("career_scout", "notion", "journal"):
         engine.drain(only=workflow)
 

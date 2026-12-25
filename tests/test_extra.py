@@ -45,7 +45,7 @@ class Receipt(Base):
     def test_local_model_failure_does_not_block(self):
         class Down:
             model = "x"
-            def generate(self, p): raise OSError()
+            def generate(self, *a): raise OSError()
         e = self.engine()
         e.tools["local_llm"] = models.Router(Down())
         r = self.run_job(e)

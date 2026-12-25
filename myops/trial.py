@@ -92,16 +92,16 @@ def llm_trial(out):
         return
     jobs = json.loads((ROOT / "demo/jobs.json").read_text(encoding="utf-8"))
     job = jobs[0]
+    router = models.Router(models.LocalLLM(MODEL))
     for n in range(1, 4):
         started = time.perf_counter()
         try:
-            text = models.LocalLLM(MODEL).generate(
-                f"{job['title']} 직무 면접 예상 질문 5개를 한국어로. 요구 역량: {', '.join(job['required'])}")
+            text, _, _, checks, tries = models.questions(router, job["title"], job["required"])
         except OSError as exc:
             out.append(f"[로컬 모델] 호출 실패 {type(exc).__name__}")
             return
         (ROOT / f".runtime-trial/llm{n}.txt").write_text(text, encoding="utf-8")
-        out.append(f"[로컬 모델 {n}/3] {MODEL} / {time.perf_counter() - started:.0f}초 / 형식 검사 {models.check_questions(text, job['required'])}")
+        out.append(f"[로컬 모델 {n}/3] {MODEL} / {time.perf_counter() - started:.0f}초 / 시도 {tries}회 / 형식 검사 {checks}")
     path = ROOT / "data/local.json"
     path.write_text(json.dumps(config.local() | {"ollama_model": MODEL}, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -129,7 +129,10 @@ def main():
     cfg, work = config.local(), ROOT / ".runtime-trial"
     work.mkdir(exist_ok=True)
     out = [f"실측 시각: {datetime.now():%Y-%m-%d %H:%M}"]
-    for step in (lambda: transcription_trial(cfg, work, out), lambda: llm_trial(out), lambda: notion_trial(out)):   # GPU 작업은 차례로
+    steps = [lambda: transcription_trial(cfg, work, out), lambda: llm_trial(out), lambda: notion_trial(out)]
+    if "--llm-only" in sys.argv:
+        steps = steps[1:2]
+    for step in steps:   # GPU 작업은 차례로
         try:
             step()
         except Exception as exc:

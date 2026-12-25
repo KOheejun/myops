@@ -113,12 +113,11 @@ def advise(ctx):
         return {}
     job = ctx.data["job"]
     try:
-        text, ctx.provider, ctx.cost_krw = llm.generate(
-            f"{job['company']} {job['title']} 직무 면접 예상 질문 5개를 한국어로. 요구 역량: {', '.join(job['required'])}",
-            private=False)
+        text, ctx.provider, ctx.cost_krw, checks, tries = models.questions(
+            llm, f"{job['company']} {job['title']}", job["required"], private=False)
     except Exception as exc:
         return {"advice_error": type(exc).__name__}
-    return {"advice": text[:3000], "advice_checks": models.check_questions(text, job["required"])}
+    return {"advice": text[:3000], "advice_checks": checks, "advice_tries": tries}
 
 def approval_key(ctx):
     return digest([Path(ctx.data["draft"]).read_text(encoding="utf-8"), ctx.data["job"], ctx.data["validity"]])
