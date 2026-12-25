@@ -45,7 +45,7 @@ PC별 경로는 `data/local.json`(git 제외): `audio_root`, `whisper_python`, `
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/KOheejun/myops)
 
 `render.yaml`은 가상 자료 데모를 무료 플랜으로 올리는 설정이다. 무료 플랜은 한동안 접속이 없으면 잠들어 첫 접속이 느리다.
-아직 호스팅하지 않았고 Docker 빌드는 검증 전이다.
+데모: https://myops-demo.onrender.com (2026-12-25 배포, 접속 확인). 가상 자료만 있다.
 
 ## 요구사항 상태
 2026-12-25 Windows PC에서 테스트·평가·대시보드·공고 실시간 확인 통과(docs/measurements.md).
@@ -60,7 +60,7 @@ PC별 경로는 `data/local.json`(git 제외): `audio_root`, `whisper_python`, `
 | 7 | 로그·비용·지연·성공률 | 구현 |
 | 8 | 품질 평가·회귀 | 구현 (규칙 판정 중심) |
 | 9 | 대시보드 | 구현 |
-| 10 | 외부 배포 | 데모 모드·Dockerfile·render.yaml까지. 호스팅 전 |
+| 10 | 외부 배포 | 데모 배포 (Render 무료, 가상 자료) |
 
 ## 알려진 한계
 - 실시간 확인은 제목과 마감 문구만 본다. 이미지·JS 페이지는 unverified.
