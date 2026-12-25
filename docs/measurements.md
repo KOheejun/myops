@@ -55,3 +55,8 @@ Docker 빌드, PC 실행, 실제 모델·GPU·Notion은 미검증.
 - [로컬 모델 1/3] qwen2.5:7b / 27초 / 시도 1회 / 형식 검사 {'five_questions': True, 'korean': True, 'no_chinese_or_japanese': True, 'mentions_skill': True}
 - [로컬 모델 2/3] qwen2.5:7b / 27초 / 시도 1회 / 형식 검사 {'five_questions': True, 'korean': True, 'no_chinese_or_japanese': True, 'mentions_skill': True}
 - [로컬 모델 3/3] qwen2.5:7b / 25초 / 시도 1회 / 형식 검사 {'five_questions': True, 'korean': True, 'no_chinese_or_japanese': True, 'mentions_skill': True}
+
+## 사용자 PC 추가 실측 (2026-12-25 15:34)
+- [로컬 모델 1/3] qwen2.5:7b / 27초 / 시도 1회 / 형식 검사 {'five_questions': True, 'korean': True, 'no_chinese_or_japanese': True, 'mentions_skill': True}
+- [로컬 모델 2/3] qwen2.5:7b / 19초 / 시도 1회 / 형식 검사 {'five_questions': True, 'korean': True, 'no_chinese_or_japanese': True, 'mentions_skill': True}
+- [로컬 모델 3/3] qwen2.5:7b / 19초 / 시도 1회 / 형식 검사 {'five_questions': True, 'korean': True, 'no_chinese_or_japanese': True, 'mentions_skill': True}
