@@ -38,3 +38,15 @@ Docker 빌드, PC 실행, 실제 모델·GPU·Notion은 미검증.
 | 무음 처리 | 42초 녹음 → 21초, 음성 없음 판정 |
 | 하루 기록 | 자막 → 초안 생성, 승인 대기 |
 | 로컬 모델 (Ollama 0.40.25, qwen2.5:7b) | 면접 질문 생성 32초, 형식 검사 통과. 첫 실행은 37초·질문 5개 형식 실패(2회 중 1회). 내용 품질 미평가 |
+
+## 사용자 PC 추가 실측 (2026-12-25 15:19)
+- [전사 1] 상태 succeeded / 음성 462초 / 처리 20초(모델 로드 포함) / 결과 done / 자막 5개
+- [하루 기록] 상태 waiting_approval
+- [전사 2] 상태 succeeded / 음성 89초 / 처리 12초(모델 로드 포함) / 결과 no_speech / 자막 0개
+- [전사 3] 상태 succeeded / 음성 194초 / 처리 60초(모델 로드 포함) / 결과 done / 자막 69개
+- [전사 4] 상태 succeeded / 음성 276초 / 처리 10초(모델 로드 포함) / 결과 done / 자막 1개
+- [전사 합계] 음성 있는 3건 / 932초 → 90초 (약 10.4배속)
+- [로컬 모델 1/3] qwen2.5:7b / 23초 / 형식 검사 {'five_questions': False, 'korean': True, 'mentions_skill': True}
+- [로컬 모델 2/3] qwen2.5:7b / 36초 / 형식 검사 {'five_questions': False, 'korean': True, 'mentions_skill': True}
+- [로컬 모델 3/3] qwen2.5:7b / 24초 / 형식 검사 {'five_questions': False, 'korean': True, 'mentions_skill': True}
+- [Notion] 승인 전 waiting_approval → 승인 후 succeeded / 같은 요청 재제출: 새 실행 안 생김

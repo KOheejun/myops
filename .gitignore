@@ -5,3 +5,4 @@ docs/pc-check.txt
 docs/trial.txt
 docs/publish.txt
 *.zip
+RUN_ALL.cmd

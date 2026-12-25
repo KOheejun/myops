@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: myops-demo
+    runtime: docker
+    plan: free

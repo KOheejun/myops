@@ -21,9 +21,9 @@ PC별 경로는 `data/local.json`(git 제외): `audio_root`, `whisper_python`, `
 | 이름 | 흐름 | 검증 |
 |---|---|---|
 | 채용(career_scout) | 수집→유효성→적합도→근거 초안→(로컬 모델 질문)→승인→패키지 | 테스트, 가상 화면 |
-| 녹음 전사 | 확인→faster-whisper→SRT 검사 | 테스트, RTX 2060 SUPER에서 462초→36초(1건) |
+| 녹음 전사 | 확인→faster-whisper→SRT 검사 | 테스트, RTX 2060 SUPER 실측(docs/measurements.md) |
 | 하루 기록(journal) | SRT→시간순 초안→승인→확정 | 가상 SRT |
-| Notion 업로드 | 승인→LectureLens `notion_push.py` 1회 | 가짜 업로더 |
+| Notion 업로드 | 승인→LectureLens `notion_push.py` 1회 | 테스트는 가짜 업로더, 실제 시험은 docs/measurements.md |
 
 ## 구조
 - 워크플로는 `Step(name, run, tools, approval)` 목록. 상태·시도·로그는 SQLite.
@@ -41,6 +41,9 @@ PC별 경로는 `data/local.json`(git 제외): `audio_root`, `whisper_python`, `
 ## 외부 시연
     docker build -t myops . && docker run -p 8780:8780 myops
 가상 자료만 담기며 로그인이 없어 누구나 승인 버튼을 누를 수 있다. 개인 자료 모드는 외부 공개 불가.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/KOheejun/myops)
+
+`render.yaml`은 가상 자료 데모를 무료 플랜으로 올리는 설정이다. 무료 플랜은 한동안 접속이 없으면 잠들어 첫 접속이 느리다.
 아직 호스팅하지 않았고 Docker 빌드는 검증 전이다.
 
 ## 요구사항 상태
@@ -56,7 +59,7 @@ PC별 경로는 `data/local.json`(git 제외): `audio_root`, `whisper_python`, `
 | 7 | 로그·비용·지연·성공률 | 구현 |
 | 8 | 품질 평가·회귀 | 구현 (규칙 판정 중심) |
 | 9 | 대시보드 | 구현 |
-| 10 | 외부 배포 | 데모 모드·Dockerfile까지. 호스팅 전 |
+| 10 | 외부 배포 | 데모 모드·Dockerfile·render.yaml까지. 호스팅 전 |
 
 ## 알려진 한계
 - 실시간 확인은 제목과 마감 문구만 본다. 이미지·JS 페이지는 unverified.
