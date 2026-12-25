@@ -1,0 +1,1 @@
+[{"url": "https://example.com/jobs/1", "required": ["python", "api"], "checked_at": "2099-01-01T00:00:00", "id": "d1", "company": "가상상사", "title": "백엔드 인턴", "deadline": "2099-12-31"}, {"url": "https://example.com/jobs/1", "required": ["python", "api"], "checked_at": "2099-01-01T00:00:00", "id": "d2", "company": "가상랩", "title": "마감된 인턴", "deadline": "2020-01-01"}]

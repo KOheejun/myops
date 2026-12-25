@@ -1,0 +1,7 @@
+.runtime*/
+data/
+__pycache__/
+docs/pc-check.txt
+docs/trial.txt
+docs/publish.txt
+*.zip

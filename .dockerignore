@@ -1,0 +1,4 @@
+.runtime*
+data
+.git
+**/__pycache__
